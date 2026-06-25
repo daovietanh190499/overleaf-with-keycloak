@@ -1,0 +1,84 @@
+extends ../layout-marketing
+
+block content
+	main#main-content.content.content-alt
+		.container
+			.row
+				.registration-message
+					if sharedProjectData.user_first_name !== undefined
+						h1 #{translate("user_wants_you_to_see_project", {username:sharedProjectData.user_first_name, projectname:""})}
+							em #{sharedProjectData.project_name}
+						div
+							| #{translate("join_sl_to_view_project")}.
+						div
+							| #{translate("already_have_sl_account")}
+							|
+							a(href='/login') #{translate("login_here")}
+					else if newTemplateData.templateName !== undefined
+						h1 #{translate("register_to_edit_template", {templateName:newTemplateData.templateName})}
+
+						div #{translate("already_have_sl_account")}
+							|
+							a(href='/login') #{translate("login_here")}
+
+			.row
+				.col-lg-6.offset-lg-3.col-xl-4.offset-xl-4
+					.card
+						.card-body
+							.page-header
+								h1 #{translate("register")}
+							if keycloakEnabled
+								.actions.mb-3
+									if keycloakRegistrationUrl
+										a.btn.btn-primary.w-100(href=keycloakRegistrationUrl) Register with Keycloak
+									else
+										a.btn.btn-primary.w-100(href='/auth/keycloak/register') Register with Keycloak
+								unless keycloakOnly
+									.text-center.mb-3
+										| or register with email
+									hr
+							unless keycloakOnly
+								form(name='registerForm' data-ol-async-form action='/register' method='POST')
+									input(name='_csrf' type='hidden' value=csrfToken)
+									+formMessagesNewStyle
+									+customFormMessageNewStyle('email-already-registered', 'danger')
+										| #{translate("email_already_registered")}
+									.form-group
+										label(for='email') #{translate("email")}
+										input#email.form-control(
+											name='email'
+											type='email'
+											required
+											autofocus='true'
+											autocomplete='username'
+										)
+									.form-group
+										label(for='first_name') #{translate("first_name")}
+										input#first_name.form-control(
+											name='first_name'
+											type='text'
+											autocomplete='given-name'
+										)
+									.form-group
+										label(for='last_name') #{translate("last_name")}
+										input#last_name.form-control(
+											name='last_name'
+											type='text'
+											autocomplete='family-name'
+										)
+									.form-group
+										label(for='password') #{translate("password")}
+										input#password.form-control(
+											name='password'
+											type='password'
+											autocomplete='new-password'
+											required
+										)
+									.actions
+										button.btn-primary.btn(type='submit' data-ol-disabled-inflight)
+											span(data-ol-inflight='idle') #{translate("register")}
+											span(hidden data-ol-inflight='pending') #{translate("registering")}…
+							p.mt-3.text-center
+								| #{translate("already_have_sl_account")}
+								|
+								a(href='/login') #{translate("login_here")}

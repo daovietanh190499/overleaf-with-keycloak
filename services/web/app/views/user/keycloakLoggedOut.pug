@@ -1,0 +1,17 @@
+extends ../layout-marketing
+
+block vars
+	- var suppressNavbar = true
+	- var suppressFooter = true
+	- metadata.robotsNoindexNofollow = true
+
+block content
+	main#main-content.content.content-alt
+		.container-custom-sm.mx-auto
+			.card
+				.card-body
+					h3 You have been logged out
+					p
+						| Your Keycloak session has ended. You can sign in again when you are ready.
+					p.mt-3
+						a.btn.btn-primary(href='/auth/keycloak?reauth=1') Sign in with Keycloak
